@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document,解决图片过长不能居中的问题</title>
+</head>
+
+<body>
+    <div class="box">
+        <div image="img-wrapper">
+            <img src="img/longpic.jpg" alt="">
+        </div>
+    </div>
+
+    </div>
+
+    <div class="span-wrapper">
+        <span class="span1">跑步机</span>
+        <span class="span2">脚踏车</span>
+        <span class="span3">划船机</span>
+        <span class="span4">打球爱好者</span>
+        <span class="span5">跑步爱好者</span>
+    </div>
+    <div>
+        <div class="demo"></div>
+    </div>
+    <div>
+        <div id="demo1"></div>
+        <div id="demo2"></div>
+        <div id="demo3"></div>
+    </div>
+
+    <body>
+        <!-- 先写右半部分再写左半部分，是因为要通过移动将左半部分移动到上面 -->
+        <div class="main">
+            <div class="inner">这是右边部分</div>
+        </div>
+        <div class="left">这是左边部分</div>
+    </body>
+</body>
+
+<body class="aaa">
+    <a href="#">Walking</a>
+    <a href="#">Running</a>
+    <a href="#">Swimming</a>
+</body>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    .box {
+        width: 100%;
+        height: 90px;
+        overflow: hidden;
+    }
+
+    .img-wrapper {
+        width: 100%;
+        height: 90px;
+        left: 50%;
+        margin-left: -960px;
+        position: absolute;
+    }
+
+    .span-wrapper {
+        width: 100%;
+        height: 35px;
+        gap: 10px;
+        border-radius: 10px;
+        margin: 10px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .span1 {
+        width: 90px;
+        height: 35px;
+        border-radius: 0 10px 0 10px;
+        align-items: center;
+        text-align: center;
+        background-color: rgb(182, 221, 137);
+        color: #fff;
+    }
+
+    .span2 {
+        width: 90px;
+        height: 35px;
+        border-radius: 10px 0 10px 0;
+        align-items: center;
+        text-align: center;
+        background-color: rgb(252, 218, 247);
+        color: #fff;
+    }
+
+    .span3 {
+        width: 90px;
+        height: 35px;
+        border-radius: 0 10px 0 10px;
+        align-items: center;
+        text-align: center;
+        background-color: rgb(189, 165, 196);
+        color: #fff;
+    }
+
+    .span4 {
+        width: 90px;
+        height: 35px;
+        border-radius: 10px 0 10px 0;
+        align-items: center;
+        text-align: center;
+        background-color: rgb(226, 241, 208);
+        color: #fff;
+    }
+
+    .span5 {
+        width: 90px;
+        height: 35px;
+        border-radius: 0 10px 0 10px;
+        align-items: center;
+        text-align: center;
+        background-color: rgb(55, 63, 107);
+        color: #fff;
+    }
+
+    .main {
+        float: left;
+        width: 100%;
+        overflow: hidden;
+        background-color: pink;
+    }
+
+    .left {
+        float: left;
+        width: 200px;
+        height: 500px;
+        background-color: skyblue;
+        margin-left: -100%;
+    }
+
+    .inner {
+        float: left;
+        height: 500px;
+        margin-left: 200px;
+    }
+
+    a {
+        display: inline-block;
+        width: 90px;
+        height: 35px;
+        gap: 10px;
+        margin: 10px;
+        text-align: none;
+        background-color: pink;
+        color: #fff;
+        text-align: center;
+        line-height: 30px;
+    }
+
+    a:hover {
+        background-color: rgb(0, 255, 221);
+    }
+
+  
+</style>
+
+</html>

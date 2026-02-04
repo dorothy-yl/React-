@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>双伪元素清除浮动(字节，腾讯)</title>
+
+
+<body>
+    <!-- 需要在清除浮动的盒子上后面加上clearfix -->
+    <div class="clearfix">
+        <div class="oneson"></div>
+        <div class="twoson"></div>
+    </div>
+    <div class="three"></div>
+</body>
+
+
+<style>
+    .clearfix::before,
+    .clearfix::after {
+        content: "哈哈哈哈哈";
+        display: table;
+    }
+    .clearfix::after{
+        /* clear: both 强制这个小方块排在所有浮动子元素的下面 */
+        clear: both;
+    }
+    
+       /* ie6/7专门清除浮动的样式
+		.clearfix {
+			*zoom: 1;
+		} */
+    .one {
+            width: 500px;
+            border: 1px solid #000;
+        }
+        .oneson {
+            float: left;
+            width: 100px;
+            height: 100px;
+            background-color: pink;
+        }
+        .twoson {
+            float: left;
+            width: 200px;
+            height: 200px;
+            background-color: purple;
+        }
+        .three {
+            width: 100%;
+            height: 200px;
+            background-color: blue;
+        }
+</style>
+</head>

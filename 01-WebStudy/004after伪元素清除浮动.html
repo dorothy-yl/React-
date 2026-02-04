@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>after伪元素清除浮动（百度、豆包、京东）</title>
+
+<body>
+    <!-- 在需要清楚浮动的盒子上加上clearfix -->
+    <div class="clearfix">
+        <div class="oneson"></div>
+        <div class="twoson"></div>
+        <div class="threeson"></div>
+
+    </div>
+    <div class="two"></div>
+</body>
+
+<style>
+    .clearfix::after {
+        content: "<-^ $ ^->";
+        font-size: 16px;
+        text-align: center;
+        display: block;
+        height: 0;
+        clear: both;
+    }
+
+    /* 专门清楚浮动的样式
+    .clearfix {
+       *zoom: 1;
+    } */
+
+    .one {
+        width: 500px;
+        border: 1px solid blue;
+    }
+
+    .oneson {
+        width: 200px;
+        height: 200px;
+        background-color: pink;
+        float: left;
+    }
+
+    .twoson {
+        width: 200px;
+        height: 200px;
+        background-color: aquamarine;
+        float: left;
+    }
+    .threeson{
+        width: 200px;
+        height: 200px;
+        background-color: rgb(255, 204, 153);
+        float: left;
+    }
+    
+    .two {
+        width: 600px;
+        height: 200px;
+        background-color: rgb(127, 168, 255);
+    }
+</style>
+</head>

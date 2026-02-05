@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>002-热点图,003速度曲线步长</title>
+    <style>
+        body {
+            background-color: #333333;
+        }
+
+        .city-name {
+            overflow: hiddeen;
+            width: 0;
+            height: 30px;
+            background-color: pink;
+            font-size: 20px;
+            white-space: nowrap;
+            animation: w 4s steps(10) forwards;
+        }
+
+        @keyframes w {
+            0% {}
+
+            100% {
+                width: 200px;
+            }
+        }
+
+        .map {
+            position: relative;
+            width: 747px;
+            height: 617px;
+            background-image: url(img/map.png);
+            margin: 0 auto;
+        }
+
+        .city {
+            position: absolute;
+            top: 228px;
+            right: 194px;
+
+        }
+
+        .spot {
+            width: 8px;
+            height: 8px;
+            background-color: #09f;
+            border-radius: 50%;
+        }
+
+        .city div[class^="circel"] {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #009dfd;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pluse 1s linear infinite;
+        }
+
+        .city div.circel12 {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes pluse {
+            0% {}
+
+            70% {
+                width: 30px;
+                height: 30px;
+                opcity: 1;
+            }
+
+            100% {
+                width: 60px;
+                height: 60px;
+                opacity: 0;
+            }
+        }
+
+        .bear{
+            position:absolute;
+            bottom: 0px;
+            height: 100px;
+            width:200px;
+            background-image:url(img/bear.png);
+            animation:run 1s steps(8) infinite;
+        }
+
+        .bg1{
+            position:absolute;
+            bottom: 0px;
+            left: 0px;
+            width:100%;
+            height:336px;
+            background-image:url(img/bg1.png);
+            animation:bgmove 15s linear infinite;
+        }
+
+        .bg2{
+            position:absolute;
+            bottom: 0px;
+            left: 0px;
+            width:100%;
+            height:569px;
+            background-image:url(img/bg2.png);
+            opacity: 0.5;
+            animation:bgmove 20s linear infinite;
+        }
+
+        /* 熊跑步 */
+        @keyframes run {
+            0%{
+                background-position: 0px 0px;
+            }
+            100%{
+                background-position: -1600px 0px;
+            }
+        }
+
+        /* 熊跑到山脉之间 */
+        @keyframes move{
+            0%{
+                left:0;
+            }
+            100%{
+                left:50%;
+                transform:translate(-50%)
+            }
+        }
+
+        /* 背景移动 */
+
+        @keyframes bgmove {
+            0%{
+                background-position: 0 0 ;
+            }
+            100%{
+                background-position: -3840px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="city-name">北京欢迎你~~~~~~~~</div>
+    <div class="map">
+        <div class="city">
+            <div class="spot"></div>
+            <div class="circel1"></div>
+            <div class="circel2"></div>
+        </div>
+    </div>
+
+    <div class="bg2"></div>
+    <div class="bg1"></div>
+    <div class="bear"></div>
+
+</body>
+
+</html>

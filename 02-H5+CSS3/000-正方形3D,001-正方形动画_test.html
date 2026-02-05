@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>000-3D效果,001-正方形动画_test</title>
+    <style>
+        box {
+            perspective: 1000px;
+            background-color: #f0f0f0;
+        }
+
+        .box {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 150px auto;
+            transition: all 0.4s linear;
+            transform-style: preserve-3d;
+            transform: rotateX(-180deg) rotate(-1800deg);
+        }
+
+        .box:hover {
+            transform: rotateX(360deg) rotateY(360deg);
+        }
+
+        .box div {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: pink;
+            text-align: center;
+            line-height: 300px;
+            font-size: 40px;
+            font-weight: bold;
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        .box div:nth-child(1) {
+            background-color: pink;
+            transform: translateZ(150px);
+        }
+
+        .box div:nth-child(2) {
+            transform: rotateY(90deg) translateZ(90px);
+            background-color: rgb(221, 157, 157);
+        }
+
+        .box div:nth-child(3) {
+            transform: rotateY(-90deg) translateZ(90px);
+            background-color: pink;
+        }
+
+        .box div:nth-child(4) {
+            transform: rotateY(90deg) translateZ(90px);
+            background-color: skyblue;
+        }
+
+        .box div:nth-child(5) {
+            transform: rotateX(90deg) translateZ(90px);
+            background-color:skyblue;
+        }
+Apply Treasure
+
+        .box div:nth-child(6) {
+            transform: rotateX(-90deg) translateZ(90px);
+            background-color: skyblue;
+        }
+
+        .square {
+            width: 100px;
+            height: 100px;
+            background-color: pink;
+            animation-name: move;
+            animation-duration: 2s;
+            animation-timing-function: ease-in-out;
+            animation-delay: 1s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+            animation-fill-mode: forwards;
+        }
+square:hover{
+    animation-play-state: paused;
+}
+
+@keyframes move {
+    0%{
+        transform: translate(0px);
+    }
+    100%{
+        transform: translate(1000px,0);
+    }
+}
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div>前</div>
+        <div>后</div>
+        <div>左</div>
+        <div>右</div>
+        <div>上</div>
+        <div>下</div>
+    </div>
+</body>
+
+<body>
+    <div class="square"></div>
+</body>
+
+</html>
